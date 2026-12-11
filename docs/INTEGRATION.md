@@ -4,7 +4,7 @@ imgagent is designed to be consumed three ways: as a CLI by autonomous agents,
 as a Python library, and over MCP. The **manifest is the contract** — whatever
 finds the images, the consumer reads one JSON file.
 
-## 1. Manifest contract (for Opuscar Studio or any renderer)
+## 1. Manifest contract (for any renderer or pipeline)
 
 After every download, `<workspace>/manifests/<job_id>.json` contains:
 

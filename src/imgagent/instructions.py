@@ -56,7 +56,7 @@ stdout payload (schema imgagent.result/v1):
          "provenance": {{ "provider", "source_url", "source_page_url",
            "creator", "license_name", "license_url", "attribution" }},
          "rights_status", "authenticity", "project", "scene" }} ] }}
-    Consumers (e.g. Opuscar Studio) read ONLY this file.
+    Consumers (any renderer or pipeline) read ONLY this file.
 
 ## RIGHTS POLICY
     Use `--require-reuse-rights` to keep only verified_public_domain /

@@ -1,6 +1,6 @@
 """Manifest builder/exporter — the stable contract between imgagent and consumers.
 
-The manifest is what Opuscar Studio (or any other agent) reads: stable asset
+The manifest is what any downstream agent or renderer reads: stable asset
 ids, verified local paths, scene assignment, source URLs, attribution, rights
 status and file hashes. Consumers never need to know how an image was found.
 """

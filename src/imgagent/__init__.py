@@ -1,4 +1,4 @@
 """imgagent — universal image discovery, search, listing, download and asset agent."""
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 USER_AGENT = f"imgagent/{__version__} (+https://github.com/Bilal140202/imgagent)"

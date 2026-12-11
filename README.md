@@ -55,6 +55,13 @@ imgagent inspect "https://commons.wikimedia.org/wiki/File:Isdal_Woman.jpg"
 imgagent agent-instructions
 ```
 
+Check the install before a real job:
+
+```bash
+imgagent --version      # 0.1.3
+imgagent status         # workspace path, provider defaults, DB state
+```
+
 
 ## One-command workflow
 
@@ -160,6 +167,22 @@ pytest                    # unit suite (mock servers, no network)
 pytest -m integration     # opt-in live-source tests
 ruff check src tests
 ```
+
+## Troubleshooting
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| `0` results for a query | Every provider returned nothing usable, or the query is too narrow | Drop `--require-reuse-rights` first, then widen the query; read `errors[]` in the JSON |
+| `duckduckgo` in `errors[]` | The community vqd flow is volatile by design | Expected. `wikimedia` and `openverse` still answer; add a `custom:*` official API for coverage |
+| `1` exit with `no usable results` | Candidates found, none passed validation or the rights gate | Check `--require-reuse-rights` and the rights states in `list --json` |
+| Downloads rejected as HTML | The URL served a page, not an image | Use `imgagent inspect <url>` first; the generic extractor resolves `og:image` |
+| `3` exit, config or dependency error | Missing `Pillow`/`httpx`, or a broken `config.toml` | `pip install -e .` again, then `imgagent status` |
+| Nothing writes to disk | Read-only filesystem | Point `IMGAGENT_WORKSPACE` at a writable path |
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md). 0.1.3 is documentation and repository hygiene only: the
+source now matches what PyPI serves, the README gained the install check and this section.
 
 ## Authors & owners
 
